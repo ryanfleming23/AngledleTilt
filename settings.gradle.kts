@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Group Project"
+rootProject.name = "Angledle Tilt"
 include(":app")
