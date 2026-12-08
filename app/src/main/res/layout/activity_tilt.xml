@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/tilt_main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".TiltActivity">
+
+    <TextView
+        android:id="@+id/angle_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:text="Estimate 0°"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="25sp"
+        android:layout_marginTop="100sp"/>
+
+    <!-- Bottom area: starts as prompt TextView, switches to Button on double tap -->
+    <TextView
+        android:id="@+id/double_tap_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:text="Double Tap to Guess!"
+        android:textSize="20sp"
+        android:layout_marginTop="60sp"
+        android:layout_marginBottom="80sp"/>
+
+    <Button
+        android:id="@+id/results_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:text="Go to Results"
+        android:textSize="25sp"
+        android:layout_marginBottom="70sp"
+        android:visibility="gone" />
+
+    <!-- Middle drawing area: fills space between top TextView and bottom controls -->
+    <com.example.groupproject.AngleView
+        android:id="@+id/angle_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/double_tap_text"
+        android:layout_below="@id/angle_text" />
+
+</RelativeLayout>

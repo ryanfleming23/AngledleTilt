@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,7 +19,9 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val intent = Intent(this, TiltActivity::class.java)
+        val intent = Intent(this, TiltActivity::class.java).putExtra(
+            "DATE", "${Random.nextInt()}" // Placeholder date, can be any consistent format
+        )
         startActivity(intent)
     }
 }
