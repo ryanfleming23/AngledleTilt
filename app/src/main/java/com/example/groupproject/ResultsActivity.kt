@@ -48,7 +48,7 @@ class ResultsActivity : AppCompatActivity() {
                 // lambda waits to get the average after writing the rating
                 firebase.writeDifficultyRating(date, stars) { average ->
                     if (average != null) {
-                        ratingAverageText.text = "Average Difficulty: $average"
+                        ratingAverageText.text = "Average Difficulty: ${"%.1f".format(average)}"
                         ratingAverageText.visibility = View.VISIBLE
                     }
                 }
