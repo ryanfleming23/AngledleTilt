@@ -7,7 +7,6 @@ import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.isVisible
 
 class ResultsActivity : AppCompatActivity() {
 
@@ -46,10 +45,12 @@ class ResultsActivity : AppCompatActivity() {
                 val stars = rating.toInt()
                 difficultyRatingBar.isActivated = false
 
-                val average: Float? = firebase.writeDifficultyRating(date, stars)
-                if (average != null) {
-                    ratingAverageText.text = "Average Difficulty: $average"
-                    ratingAverageText.visibility = View.VISIBLE
+                // lambda waits to get the average after writing the rating
+                firebase.writeDifficultyRating(date, stars) { average ->
+                    if (average != null) {
+                        ratingAverageText.text = "Average Difficulty: $average"
+                        ratingAverageText.visibility = View.VISIBLE
+                    }
                 }
 
                 Toast.makeText(this, "Saved $stars-star difficulty", Toast.LENGTH_SHORT).show()
