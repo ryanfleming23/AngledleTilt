@@ -43,7 +43,7 @@ class ResultsActivity : AppCompatActivity() {
         difficultyRatingBar.setOnRatingBarChangeListener { _, rating, fromUser ->
             if (fromUser && rating >= 1f) {
                 val stars = rating.toInt()
-                difficultyRatingBar.isActivated = false
+                difficultyRatingBar.setIsIndicator(true)
 
                 // lambda waits to get the average after writing the rating
                 firebase.writeDifficultyRating(date, stars) { average ->
