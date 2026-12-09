@@ -19,6 +19,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // TODO implement buttons to play today's game and visit the archive. The archive
         val intent = Intent(this, TiltActivity::class.java).putExtra(
             "DATE", "12-8-2026" // Placeholder date, can be any consistent format
         )
