@@ -41,7 +41,6 @@ tools:context=".TiltActivity">
         android:layout_marginBottom="70sp"
         android:visibility="gone" />
 
-    <!-- Middle drawing area: fills space between top TextView and bottom controls -->
     <com.example.groupproject.AngleView
         android:id="@+id/angle_view"
         android:layout_width="match_parent"

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/results_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".TiltActivity">
+
+    <TextView
+        android:id="@+id/score_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="150sp"
+        android:layout_marginBottom="25sp"
+        android:text="Score: 0"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/percentile_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/score_text"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="40sp"
+        android:gravity="center"
+        android:text="You did better than\n0% of players"
+        android:textSize="22sp" />
+
+    <TextView
+        android:id="@+id/rating_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/percentile_text"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="10sp"
+        android:text="Rate Difficulty"
+        android:textSize="20sp" />
+
+    <RatingBar
+        android:id="@+id/rating_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/rating_text"
+        android:layout_centerHorizontal="true"
+
+        android:numStars="5"
+        android:stepSize="1.0" />
+
+    <TextView
+        android:id="@+id/rating_average_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/rating_bar"
+        android:layout_centerHorizontal="true"
+        android:text="Average Difficulty: "
+        android:textSize="15sp"
+        android:layout_marginBottom="40sp"
+        android:visibility="invisible"/>
+
+    <Button
+        android:id="@+id/archive_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/rating_average_text"
+        android:layout_centerHorizontal="true"
+        android:text="Archive"
+        android:textSize="18sp" />
+
+</RelativeLayout>

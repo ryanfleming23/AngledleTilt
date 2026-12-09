@@ -11,7 +11,6 @@ import android.widget.Button
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import kotlin.random.Random
 
 class TiltActivity : AppCompatActivity() {
     private lateinit var angle: Angle
@@ -24,12 +23,18 @@ class TiltActivity : AppCompatActivity() {
     private lateinit var doubleTapText: TextView
     private lateinit var resultsButton: Button
 
+    private var score: Int? = null
+    private lateinit var date: String
+
     @SuppressLint("ClickableViewAccessibility", "SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tilt)
 
-        angle = Angle(intent.getStringExtra("DATE"))
+        date = intent.getStringExtra("DATE") ?: ""
+        angle = Angle(date)
+
+        // TODO: check persistent files if this day has been done. If so, go to results
 
         angleText = findViewById(R.id.angle_text)
         angleView = findViewById(R.id.angle_view)
@@ -56,13 +61,10 @@ class TiltActivity : AppCompatActivity() {
         }
 
         resultsButton.setOnClickListener {
-            // TODO go to results page, passing the date and score
-            Log.d("TiltActivity", "Intent to go to results page")
-
-            // Just going to another angle guess for now
-            val intent = Intent(this, TiltActivity::class.java).putExtra(
-                "DATE", "${Random.nextInt()}" // Placeholder date, can be any consistent format
-            )
+            val intent = Intent(this, ResultsActivity::class.java).apply {
+                putExtra("DATE", date)
+                putExtra("SCORE", score)
+            }
             startActivity(intent)
         }
 
@@ -81,6 +83,10 @@ class TiltActivity : AppCompatActivity() {
 
             doubleTapText.visibility = View.INVISIBLE
             resultsButton.visibility = View.VISIBLE
+
+            score = angle.getScore(angleView.getMeasuredAngle())
+
+            // TODO: store state persistently
 
             angleView.revealActualAngle(angle.getAngle())
         }

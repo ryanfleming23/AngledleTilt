@@ -72,6 +72,10 @@ class AngleView @JvmOverloads constructor(
         invalidate()
     }
 
+    fun getMeasuredAngle(): Int {
+        return guessAngleDeg.toInt()
+    }
+
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
 

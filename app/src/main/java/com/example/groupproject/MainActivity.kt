@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val intent = Intent(this, TiltActivity::class.java).putExtra(
-            "DATE", "${Random.nextInt()}" // Placeholder date, can be any consistent format
+            "DATE", "12-8-2026" // Placeholder date, can be any consistent format
         )
         startActivity(intent)
     }
