@@ -42,8 +42,11 @@ class TiltTracker: SensorEventListener {
             SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
             SensorManager.getOrientation(rotationMatrix, orientationAngles)
 
-            val pitchDegrees = Math.toDegrees(orientationAngles[1].toDouble()).roundToInt()
-            val rollDegrees = Math.toDegrees(orientationAngles[2].toDouble()).roundToInt()
+            val pitchRadians = orientationAngles[1].toDouble()
+            val rollRadians = orientationAngles[2].toDouble()
+
+            val pitchDegrees = Math.toDegrees(if (pitchRadians.isNaN()) 0.0 else pitchRadians).roundToInt()
+            val rollDegrees = Math.toDegrees(if (rollRadians.isNaN()) 0.0 else rollRadians).roundToInt()
 
             val angle = (if (rollDegrees < 0) 180 + pitchDegrees else 360 - pitchDegrees) % 360.0f
             onAngleChanged(angle)
