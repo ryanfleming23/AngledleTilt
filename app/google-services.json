@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "712582205091",
+    "project_id": "angledle-tilt",
+    "storage_bucket": "angledle-tilt.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712582205091:android:fb260e291309cdb9e9b916",
+        "android_client_info": {
+          "package_name": "com.example.groupproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrqy9oO9iyeMxLo5Z-MokkbseCirIf2lk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
