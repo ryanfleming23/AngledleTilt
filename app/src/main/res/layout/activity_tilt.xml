@@ -13,10 +13,10 @@ tools:context=".TiltActivity">
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:text="Estimate 0°"
-        android:textSize="30sp"
+        android:textSize="40sp"
         android:textStyle="bold"
         android:layout_marginBottom="25sp"
-        android:layout_marginTop="100sp"/>
+        android:layout_marginTop="90sp"/>
 
     <!-- Bottom area: starts as prompt TextView, switches to Button on double tap -->
     <TextView
@@ -32,7 +32,7 @@ tools:context=".TiltActivity">
 
     <Button
         android:id="@+id/results_button"
-        android:layout_width="wrap_content"
+        android:layout_width="260dp"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"

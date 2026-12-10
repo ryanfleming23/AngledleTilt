@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="tea_lime">#d4e09b</color>
+    <color name="beige">#f6f4d2</color>
+    <color name="tea_sage">#cbdfbd</color>
+    <color name="tangerine">#f19c79</color>
+    <color name="brown">#a44a3f</color>
+
 </resources>

@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -24,36 +25,39 @@ class AngleView @JvmOverloads constructor(
 
     private val density = resources.displayMetrics.density
 
+    private val beigeColor = ContextCompat.getColor(context, R.color.beige)
+    private val teaLimeColor = ContextCompat.getColor(context, R.color.tea_lime)
+    private val teaSageColor = ContextCompat.getColor(context, R.color.tea_sage)
+
     private val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 3.5f * density
+        strokeWidth = 10f * density
         strokeCap = Paint.Cap.ROUND
-        color = Color.WHITE
+        color = teaLimeColor
     }
 
     private val guessArcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 3f * density
+        strokeWidth = 7f * density
         strokeCap = Paint.Cap.ROUND
-        color = Color.WHITE
+        color = teaLimeColor
     }
 
     private val actualLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 3f * density
+        strokeWidth = 7f * density
         strokeCap = Paint.Cap.ROUND
-        color = Color.CYAN
-        pathEffect = DashPathEffect(floatArrayOf(8f * density, 6f * density), 0f)
+        color = teaSageColor
+        pathEffect = DashPathEffect(floatArrayOf(16f * density, 18f * density), 0f)
     }
 
     private val outerCirclePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 2f * density
+        strokeWidth = 7f * density
         strokeCap = Paint.Cap.ROUND
-        color = Color.CYAN
-        pathEffect = DashPathEffect(floatArrayOf(8f * density, 6f * density), 0f)
+        color = teaSageColor
+        pathEffect = DashPathEffect(floatArrayOf(14f * density, 16f * density), 0f)
     }
-
 
     private val arcBounds = RectF()
     private val outerCircleBounds = RectF()
@@ -106,17 +110,17 @@ class AngleView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        canvas.drawArc(outerCircleBounds, 0f, 360f, false, outerCirclePaint)
-
-        val baseEndX = vertexX + rayLength
+        val baseEndX = vertexX + (rayLength * 0.98f)
         canvas.drawLine(vertexX, vertexY, baseEndX, vertexY, rayPaint)
 
         val guessRad = Math.toRadians(guessAngleDeg.toDouble())
-        val guessEndX = vertexX + (rayLength * cos(guessRad)).toFloat()
-        val guessEndY = vertexY - (rayLength * sin(guessRad)).toFloat()
+        val guessEndX = vertexX + ((rayLength * 0.98) * cos(guessRad)).toFloat()
+        val guessEndY = vertexY - ((rayLength * 0.98) * sin(guessRad)).toFloat()
 
         canvas.drawLine(vertexX, vertexY, guessEndX, guessEndY, rayPaint)
         canvas.drawArc(arcBounds, 0f, -guessAngleDeg, false, guessArcPaint)
+
+        canvas.drawArc(outerCircleBounds, 0f, 360f, false, outerCirclePaint)
 
         if (isLocked && actualAngleDeg != null) {
             val actualRad = Math.toRadians(actualAngleDeg!!.toDouble())

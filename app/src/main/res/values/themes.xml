@@ -1,8 +1,40 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.GroupProject" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.GroupProject" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brown</item>
+        <item name="android:colorBackground">@color/brown</item>
+        <item name="colorSurface">@color/brown</item>
+        <item name="colorOnBackground">@color/beige</item>
+        <item name="colorOnSurface">@color/beige</item>
+
+        <item name="colorPrimary">@color/tea_lime</item>
+        <item name="colorOnPrimary">@color/brown</item>
+
+        <item name="colorSecondary">@color/tea_sage</item>
+        <item name="colorOnSecondary">@color/brown</item>
+
+        <item name="android:textViewStyle">@style/Widget.GroupProject.TextView</item>
+        <item name="materialButtonStyle">@style/Widget.GroupProject.Button</item>
+    </style>
+
+    <style name="Widget.GroupProject.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/tea_lime</item>
+        <item name="android:textColor">@color/brown</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:paddingHorizontal">28dp</item>
+        <item name="android:paddingVertical">13dp</item>
+    </style>
+
+    <style name="ThemeOverlay.GroupProject.Calendar" parent="ThemeOverlay.Material3.Dark">
+        <item name="colorControlActivated">@color/brown</item>
+        <item name="colorAccent">@color/brown</item>
+        <item name="android:textColorPrimaryInverse">@color/beige</item>
+        <item name="android:textColorPrimary">@color/brown</item>
+        <item name="android:textColorSecondary">@color/brown</item>
+    </style>
+
+    <style name="Widget.GroupProject.TextView" parent="android:Widget.Material.TextView">
+        <item name="android:textColor">@color/beige</item>
     </style>
 
     <style name="Theme.GroupProject" parent="Base.Theme.GroupProject" />
