@@ -1,6 +1,7 @@
 package com.example.groupproject
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -11,6 +12,7 @@ import android.widget.Button
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 
 class TiltActivity : AppCompatActivity() {
     private lateinit var angle: Angle
@@ -33,8 +35,6 @@ class TiltActivity : AppCompatActivity() {
 
         date = intent.getStringExtra("DATE") ?: ""
         angle = Angle(date)
-
-        // TODO: check persistent files if this day has been done. If so, go to results
 
         angleText = findViewById(R.id.angle_text)
         angleView = findViewById(R.id.angle_view)
@@ -85,9 +85,15 @@ class TiltActivity : AppCompatActivity() {
             doubleTapText.visibility = View.INVISIBLE
             resultsButton.visibility = View.VISIBLE
 
-            score = angle.getScore(angleView.getMeasuredAngle())
+            val currScore = angle.getScore(angleView.getMeasuredAngle())
+            score = currScore
 
-            // TODO: store state persistently
+            if (date.isNotBlank()) {
+                val pref = getSharedPreferences(packageName + "_preferences", Context.MODE_PRIVATE)
+                pref.edit {
+                    putInt(date, currScore)
+                }
+            }
 
             angleView.revealActualAngle(angle.getAngle())
         }

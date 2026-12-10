@@ -1,5 +1,6 @@
 package com.example.groupproject
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CalendarView
@@ -9,6 +10,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.util.Calendar
 import android.content.Intent
+import android.widget.Toast
+import com.example.groupproject.MainActivity.Companion.formatDate
 
 
 class ArchiveActivity: AppCompatActivity() {
@@ -53,11 +56,28 @@ class ArchiveActivity: AppCompatActivity() {
             startActivity(intent)
         }
 
+        playButton.setOnClickListener {
+            val currDate = selectedDateString()
+            val pref = getSharedPreferences(packageName + "_preferences", Context.MODE_PRIVATE)
+            val savedScore = pref.getInt(currDate, -1)
+
+            if (savedScore != -1) {
+                Toast.makeText(
+                    this,
+                    "You already played that day!\nYou got $savedScore points.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                val intent = Intent(this, TiltActivity::class.java)
+                intent.putExtra("DATE", currDate)
+                startActivity(intent)
+            }
+        }
     }
     private fun selectedDateString(): String {
         val calendar = Calendar.getInstance()
         calendar.timeInMillis = selectedDateMillis
-        return MainActivity.formatDate(calendar)
+        return formatDate(calendar)
     }
 
 }

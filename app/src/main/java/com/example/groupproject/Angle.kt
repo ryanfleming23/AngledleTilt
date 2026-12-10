@@ -18,6 +18,6 @@ class Angle {
 
     fun getScore(guess: Int): Int {
         val diff = abs(guess - angle)
-        return 100 - ((minOf(diff, 360 - diff) * 100) / 360)
+        return 100 - ((minOf(diff, 360 - diff) * 100) / 180)
     }
 }

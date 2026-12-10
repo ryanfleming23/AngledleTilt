@@ -1,13 +1,14 @@
 package com.example.groupproject
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import kotlin.random.Random
 import android.widget.Button
+import android.widget.Toast
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
@@ -39,14 +40,28 @@ class MainActivity : AppCompatActivity() {
         adView = findViewById(R.id.adView)
 
         startButton.setOnClickListener {
-            val intent = Intent(this, TiltActivity::class.java)
-            intent.putExtra("DATE", formatDate(Calendar.getInstance()))
-            startActivity(intent)
+            val currDate = formatDate(Calendar.getInstance())
+            val pref = getSharedPreferences(packageName + "_preferences", Context.MODE_PRIVATE)
+            val savedScore = pref.getInt(currDate, -1)
+
+            if (savedScore != -1) {
+                Toast.makeText(
+                    this,
+                    "You already played today!\nYou got $savedScore points.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                val intent = Intent(this, TiltActivity::class.java)
+                intent.putExtra("DATE", currDate)
+                startActivity(intent)
+            }
         }
+
         archiveButton.setOnClickListener {
             val intent = Intent(this, ArchiveActivity::class.java)
             startActivity(intent)
         }
+
         MobileAds.initialize(this)
         adView.loadAd(AdRequest.Builder().build())
     }
