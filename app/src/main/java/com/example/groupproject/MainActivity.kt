@@ -7,8 +7,24 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import kotlin.random.Random
+import android.widget.Button
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var adView: AdView
+
+    companion object {
+        fun formatDate(calendar: Calendar): String {
+            return SimpleDateFormat("M-d-yyyy", Locale.US).format(calendar.time)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -18,11 +34,36 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val startButton: Button = findViewById(R.id.startButton)
+        val archiveButton: Button = findViewById(R.id.archiveButton)
+        adView = findViewById(R.id.adView)
 
-        // TODO implement buttons to play today's game and visit the archive. The archive
-        val intent = Intent(this, TiltActivity::class.java).putExtra(
-            "DATE", "12-8-2026" // Placeholder date, can be any consistent format
-        )
-        startActivity(intent)
+        startButton.setOnClickListener {
+            val intent = Intent(this, TiltActivity::class.java)
+            intent.putExtra("DATE", formatDate(Calendar.getInstance()))
+            startActivity(intent)
+        }
+        archiveButton.setOnClickListener {
+            val intent = Intent(this, ArchiveActivity::class.java)
+            startActivity(intent)
+        }
+        MobileAds.initialize(this)
+        adView.loadAd(AdRequest.Builder().build())
     }
+
+    override fun onPause() {
+        adView.pause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        adView.resume()
+    }
+
+    override fun onDestroy() {
+        adView.destroy()
+        super.onDestroy()
+    }
+
 }

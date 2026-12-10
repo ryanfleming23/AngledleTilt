@@ -66,6 +66,7 @@ class TiltActivity : AppCompatActivity() {
                 putExtra("SCORE", score)
             }
             startActivity(intent)
+            finish()
         }
 
         tiltTracker = TiltTracker(this) { currAngle ->

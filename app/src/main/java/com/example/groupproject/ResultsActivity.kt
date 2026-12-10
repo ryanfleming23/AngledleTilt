@@ -1,5 +1,6 @@
 package com.example.groupproject
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -58,7 +59,10 @@ class ResultsActivity : AppCompatActivity() {
         }
 
         archiveButton.setOnClickListener {
-            // TODO: Start Archive activity and end top two activities (results and tilt)
+            val intent = Intent(this, ArchiveActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            startActivity(intent)
+            finish()
         }
 
     }
